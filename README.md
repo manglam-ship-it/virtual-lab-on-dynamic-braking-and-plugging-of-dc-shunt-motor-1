@@ -20,5 +20,4 @@
 
 SrNo | Name | Faculty or Student | Department| Institute | Email id
 :--|:--|:--|:--|:--|:--|
-1 | . | . | . | . | .
-2 | . | . | . | . | .
+1 | Manglam Dwivedi | Student | Information Technology | Banda | 2507340130033@recbanda.ac.in
