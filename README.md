@@ -10,7 +10,7 @@
 
 
 
-<b>Name of Developer | <b> Fill the name of experiment owner here 
+<b>Name of Developer | <b> Manglam Dwivedi
 :--|:--|
 <b> Institute | <b> rajkiya engineering college, banda 
 <b> Email id|     <b>  2507340130033@recbanda.ac.in
