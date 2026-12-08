@@ -165,6 +165,6 @@ Specify a license (e.g., MIT) for code and data, or state "All rights reserved" 
 
 ## 14. Contact
 
-**Author:** _Your name_
-**Affiliation:** _Institute / Lab_
-**Email:** _you@example.com_
+**Author:** Manglam Dwivedi
+**Affiliation:** Rajkiya Engineering Collegege ,Banda
+**Email:** 2507340130033
