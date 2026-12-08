@@ -155,6 +155,6 @@ This project is open-source and available under the [MIT License](LICENSE).
 
 ## 14. Contact
 
-**Author:** _Your Name_  
-**Affiliation:** _Department of Electrical Engineering / Institute_  
-**Email:** _you@example.com_
+**Author:** Manglam Dwivedi
+**Affiliation:** _Department of Information Technology / Rajkiya Engineering College ,Banda  
+**Email:** dwivedimanglam54@gmail.com
