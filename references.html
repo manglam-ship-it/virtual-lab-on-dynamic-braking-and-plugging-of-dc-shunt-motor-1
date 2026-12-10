@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>References - Dynamic Braking and Plugging Virtual Lab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="menu.js" defer></script>
+</head>
+<body>
+
+    <header class="vlab-header">
+        <div class="vlab-header-left">
+            <button id="menu-toggle" class="vlab-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="true" aria-controls="vlab-sidebar">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+
+            <a href="index.html" class="vlab-brand">
+                <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                    <rect x="2" y="2" width="36" height="36" rx="7" stroke="#2c7a9b" stroke-width="2.2" fill="#ffffff"/>
+                    <circle cx="15" cy="14" r="5" stroke="#65a30d" stroke-width="2.2" fill="none"/>
+                    <circle cx="26" cy="24" r="4.5" stroke="#2c7a9b" stroke-width="2.2" fill="none"/>
+                    <circle cx="14" cy="27" r="2.8" fill="#65a30d"/>
+                    <path d="M18.8 17.5L22.5 21M15 19v5.2" stroke="#2c7a9b" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <div class="vlab-brand-text">
+                    <div><span class="vlab-brand-title">Virtual</span></div>
+                    <div class="vlab-brand-labs">Labs</div>
+                    <div class="vlab-brand-sub">An MoE Govt of India Initiative</div>
+                </div>
+            </a>
+        </div>
+
+        <div class="vlab-header-right">
+            <div class="vlab-lab-name">Electrical Machines Virtual Lab</div>
+            <div class="vlab-dept-name">Department of Electrical Engineering</div>
+        </div>
+    </header>
+
+    <div class="vlab-orange-bar"></div>
+
+    <div class="vlab-shell">
+        <aside id="vlab-sidebar" class="vlab-sidebar" aria-label="Experiment Navigation">
+            <nav class="vlab-nav">
+                <a href="index.html" class="vlab-nav-link">Aim</a>
+                <a href="theory.html" class="vlab-nav-link">Theory</a>
+                <a href="pre-test.html" class="vlab-nav-link">Pretest</a>
+                <a href="procedure.html" class="vlab-nav-link">Procedure</a>
+                <a href="Simulation.html" class="vlab-nav-link">Simulation</a>
+                <a href="post-test.html" class="vlab-nav-link">Posttest</a>
+                <a href="references.html" class="vlab-nav-link active">References</a>
+                <a href="feedback.html" class="vlab-nav-link">Feedback</a>
+            </nav>
+        </aside>
+
+        <div id="vlab-backdrop" class="vlab-backdrop"></div>
+
+        <main class="vlab-main">
+            <div class="vlab-breadcrumb">
+                <span>Electrical Engineering</span>
+                <span class="sep">&gt;</span>
+                <span>Electrical Machines</span>
+                <span class="sep">&gt;</span>
+                <span>Experiments</span>
+            </div>
+
+            <div class="vlab-content-wrap">
+                <h1 class="vlab-page-title">Recommended Textbooks &amp; References</h1>
+
+                <section class="bg-white p-6 rounded-lg border border-gray-200">
+                    <ul class="space-y-4 text-gray-700 leading-relaxed list-disc list-inside text-[15px]">
+                        <li>
+                            <strong>P. S. Bimbhra</strong>, <em>Electrical Machinery</em>, Khanna Publishers — Chapters on DC Machines, Speed Control, and Braking of DC Motors.
+                        </li>
+                        <li>
+                            <strong>A. E. Fitzgerald, Charles Kingsley Jr., and Stephen D. Umans</strong>, <em>Electric Machinery</em>, McGraw-Hill Education — DC Motor steady-state and transient dynamics.
+                        </li>
+                        <li>
+                            <strong>G. K. Dubey</strong>, <em>Fundamentals of Electrical Drives</em>, Narosa Publishing House — Electric braking methods (regenerative, dynamic, and plugging).
+                        </li>
+                        <li>
+                            <strong>B. L. Theraja and A. K. Theraja</strong>, <em>A Textbook of Electrical Technology (Vol. II: AC and DC Machines)</em>, S. Chand Publishing.
+                        </li>
+                    </ul>
+                </section>
+
+                <footer class="mt-8 text-center text-gray-500 text-sm">
+                    Dynamic Braking Formula: <span class="font-mono">Ia = -Eb / (Ra + Rb)</span> | Plugging Formula: <span class="font-mono">Ia = -(V + Eb) / (Ra + Rb)</span>
+                </footer>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

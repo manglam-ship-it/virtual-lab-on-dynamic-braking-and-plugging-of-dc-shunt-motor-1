@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theory - Dynamic Braking and Plugging Virtual Lab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="menu.js" defer></script>
+</head>
+<body>
+
+    <header class="vlab-header">
+        <div class="vlab-header-left">
+            <button id="menu-toggle" class="vlab-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="true" aria-controls="vlab-sidebar">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+
+            <a href="index.html" class="vlab-brand">
+                <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                    <rect x="2" y="2" width="36" height="36" rx="7" stroke="#2c7a9b" stroke-width="2.2" fill="#ffffff"/>
+                    <circle cx="15" cy="14" r="5" stroke="#65a30d" stroke-width="2.2" fill="none"/>
+                    <circle cx="26" cy="24" r="4.5" stroke="#2c7a9b" stroke-width="2.2" fill="none"/>
+                    <circle cx="14" cy="27" r="2.8" fill="#65a30d"/>
+                    <path d="M18.8 17.5L22.5 21M15 19v5.2" stroke="#2c7a9b" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <div class="vlab-brand-text">
+                    <div><span class="vlab-brand-title">Virtual</span></div>
+                    <div class="vlab-brand-labs">Labs</div>
+                    <div class="vlab-brand-sub">An MoE Govt of India Initiative</div>
+                </div>
+            </a>
+        </div>
+
+        <div class="vlab-header-right">
+            <div class="vlab-lab-name">Electrical Machines Virtual Lab</div>
+            <div class="vlab-dept-name">Department of Electrical Engineering</div>
+        </div>
+    </header>
+
+    <div class="vlab-orange-bar"></div>
+
+    <div class="vlab-shell">
+        <aside id="vlab-sidebar" class="vlab-sidebar" aria-label="Experiment Navigation">
+            <nav class="vlab-nav">
+                <a href="index.html" class="vlab-nav-link">Aim</a>
+                <a href="theory.html" class="vlab-nav-link active">Theory</a>
+                <a href="pre-test.html" class="vlab-nav-link">Pretest</a>
+                <a href="procedure.html" class="vlab-nav-link">Procedure</a>
+                <a href="Simulation.html" class="vlab-nav-link">Simulation</a>
+                <a href="post-test.html" class="vlab-nav-link">Posttest</a>
+                <a href="references.html" class="vlab-nav-link">References</a>
+                <a href="feedback.html" class="vlab-nav-link">Feedback</a>
+            </nav>
+        </aside>
+
+        <div id="vlab-backdrop" class="vlab-backdrop"></div>
+
+        <main class="vlab-main">
+            <div class="vlab-breadcrumb">
+                <span>Electrical Engineering</span>
+                <span class="sep">&gt;</span>
+                <span>Electrical Machines</span>
+                <span class="sep">&gt;</span>
+                <span>Experiments</span>
+            </div>
+
+            <div class="vlab-content-wrap space-y-6">
+                <h1 class="vlab-page-title">Theory: Dynamic Braking &amp; Plugging of DC Shunt Motor</h1>
+
+                <section class="bg-white p-5 rounded-lg border border-gray-200">
+                    <h2 class="text-lg font-semibold text-gray-800 border-b pb-2 mb-3">1. Normal Running of a DC Shunt Motor</h2>
+                    <p class="text-gray-700 leading-relaxed mb-3 text-[15px]">
+                        In normal operation, the armature and shunt field are connected across a DC supply voltage <span class="font-mono">V</span>. As the rotor accelerates to angular speed <span class="font-mono">ω</span>, it generates a back electromotive force (EMF) proportional to flux and speed:
+                    </p>
+                    <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 font-mono text-sm text-gray-800 space-y-1">
+                        <div>Eb = K · Φ · ω</div>
+                        <div>Ia = (V - Eb) / Ra</div>
+                        <div>Tm = K · Φ · Ia</div>
+                    </div>
+                </section>
+
+                <section class="bg-white p-5 rounded-lg border border-gray-200">
+                    <h2 class="text-lg font-semibold text-gray-800 border-b pb-2 mb-3">2. Dynamic Braking (Rheostatic Braking)</h2>
+                    <p class="text-gray-700 leading-relaxed mb-3 text-[15px]">
+                        In dynamic braking, the armature is disconnected from the DC supply while field excitation is maintained, and a braking resistor <span class="font-mono">Rb</span> is connected across the armature. Because the rotor still has rotational inertia, the generated EMF <span class="font-mono">Eb</span> drives current through <span class="font-mono">(Ra + Rb)</span>, producing a retarding torque that converts kinetic energy into heat in the resistors. Once speed reaches zero, braking torque vanishes.
+                    </p>
+                    <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 font-mono text-sm text-gray-800 space-y-1">
+                        <div>V_applied = 0 V</div>
+                        <div>Ia = (0 - Eb) / (Ra + Rb) = -Eb / (Ra + Rb)</div>
+                    </div>
+                </section>
+
+                <section class="bg-white p-5 rounded-lg border border-gray-200">
+                    <h2 class="text-lg font-semibold text-gray-800 border-b pb-2 mb-3">3. Plugging (Reverse Current Braking)</h2>
+                    <p class="text-gray-700 leading-relaxed mb-3 text-[15px]">
+                        In plugging, the armature supply terminals are reversed while the motor is still rotating forward. The supply voltage <span class="font-mono">V</span> and the back EMF <span class="font-mono">Eb</span> now act in the same direction around the armature loop, resulting in a large braking current and strong deceleration. An external resistance <span class="font-mono">Rb</span> is added to limit armature current to a safe value. If the supply is not disconnected near zero speed, the motor will accelerate in the reverse direction.
+                    </p>
+                    <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 font-mono text-sm text-gray-800 space-y-1">
+                        <div>Ia = -(V + Eb) / (Ra + Rb)  [Magnitude: (V + Eb) / (Ra + Rb)]</div>
+                        <div>J · (dω/dt) = Tm - B · ω</div>
+                    </div>
+                </section>
+
+                <section class="bg-white p-5 rounded-lg border border-gray-200">
+                    <h2 class="text-lg font-semibold text-gray-800 border-b pb-2 mb-3">4. Comparison Summary</h2>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left border-collapse">
+                            <thead>
+                                <tr class="border-b bg-gray-50 text-gray-700">
+                                    <th class="py-2.5 px-3">Feature</th>
+                                    <th class="py-2.5 px-3">Dynamic Braking</th>
+                                    <th class="py-2.5 px-3">Plugging</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100 text-gray-700">
+                                <tr>
+                                    <td class="py-2.5 px-3 font-medium">Armature Supply</td>
+                                    <td class="py-2.5 px-3">Disconnected (0 V across armature)</td>
+                                    <td class="py-2.5 px-3">Reversed polarity</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-medium">Driving EMF in Loop</td>
+                                    <td class="py-2.5 px-3">Back EMF only (<span class="font-mono">Eb</span>)</td>
+                                    <td class="py-2.5 px-3">Supply + Back EMF (<span class="font-mono">V + Eb</span>)</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-medium">At Zero Speed (ω = 0)</td>
+                                    <td class="py-2.5 px-3">Braking torque drops to zero; stays stopped</td>
+                                    <td class="py-2.5 px-3">Strong reverse torque remains; reverses direction if not cut off</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-medium">Power Loss</td>
+                                    <td class="py-2.5 px-3">Kinetic energy dissipated in <span class="font-mono">Ra + Rb</span></td>
+                                    <td class="py-2.5 px-3">Both kinetic energy and supply power dissipated</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
