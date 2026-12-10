@@ -115,17 +115,17 @@ Plugging:         Ia = (-V - Eb) / (Ra + Rb) = -(V + Eb) / (Ra + Rb)
 
 ---
 
-├── index.html              # Main landing page
-├── README.md               # Project documentation
+├── index.html             ---
+├── README.md              ---
 ├── css/
-│   └── styles.css          # Layout and circuit animations
+│   └── styles.css         ---
 ├── js/
-│   └── v.js                # Physics simulation engine
+│   └── v.js                ---
 └── experiment/
-    ├── Aim.html            # Experiment aim and objectives
-    ├── Theory.html         # Theoretical background
-    ├── procedure.html      # Step-by-step lab procedure
-    └── post-test.html      # Self-grading evaluation quiz
+    ├── Aim.html           ---
+    ├── Theory.html        ---
+    ├── procedure.html     ---
+    └── post-test.html      ---
 ---
 
 
