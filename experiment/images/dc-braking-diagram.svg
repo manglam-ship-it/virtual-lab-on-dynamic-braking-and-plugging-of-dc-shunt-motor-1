@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="680" height="320">
+  <rect width="680" height="320" fill="#f8fafc"/>
+  <!-- DC Supply Rails -->
+  <line x1="80" y1="60" x2="580" y2="60" stroke="#1e293b" stroke-width="3"/>
+  <line x1="80" y1="260" x2="580" y2="260" stroke="#1e293b" stroke-width="3"/>
+  <text x="48" y="65" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#dc2626">V+</text>
+  <text x="48" y="265" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#2563eb">V-</text>
+
+  <!-- Shunt Field Winding -->
+  <line x1="510" y1="60" x2="510" y2="105" stroke="#1e293b" stroke-width="2.5"/>
+  <path d="M 510 105 Q 532 125 510 145 Q 488 165 510 185 Q 532 205 510 225" stroke="#1e293b" stroke-width="2.5" fill="none"/>
+  <line x1="510" y1="225" x2="510" y2="260" stroke="#1e293b" stroke-width="2.5"/>
+  <text x="555" y="165" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Field (F)</text>
+
+  <!-- Armature -->
+  <line x1="330" y1="60" x2="330" y2="122" stroke="#1e293b" stroke-width="2.5" stroke-dasharray="5,4"/>
+  <line x1="330" y1="198" x2="330" y2="260" stroke="#1e293b" stroke-width="2.5" stroke-dasharray="5,4"/>
+  <circle cx="330" cy="160" r="36" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+  <text x="330" y="165" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">A</text>
+  <text x="330" y="216" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#475569">Armature (Ra)</text>
+
+  <!-- Braking Resistor Rb -->
+  <path d="M 165 122 L 178 130 L 152 142 L 178 154 L 152 166 L 178 178 L 152 190 L 165 198" stroke="#e8631a" stroke-width="3" fill="none"/>
+  <text x="120" y="164" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#e8631a">Rb</text>
+
+  <!-- Dynamic Braking Loop -->
+  <line x1="330" y1="122" x2="165" y2="122" stroke="#e8631a" stroke-width="2.5"/>
+  <line x1="330" y1="198" x2="165" y2="198" stroke="#e8631a" stroke-width="2.5"/>
+
+  <!-- Plugging Reversal Path -->
+  <line x1="165" y1="122" x2="165" y2="260" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4"/>
+  <line x1="330" y1="198" x2="420" y2="198" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4"/>
+  <line x1="420" y1="198" x2="420" y2="60" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4"/>
+
+  <!-- Legend -->
+  <rect x="24" y="280" width="632" height="28" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <line x1="42" y1="294" x2="72" y2="294" stroke="#1e293b" stroke-width="2.5" stroke-dasharray="5,4"/>
+  <text x="80" y="298" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#334155">Normal Run</text>
+  <line x1="195" y1="294" x2="225" y2="294" stroke="#e8631a" stroke-width="2.5"/>
+  <text x="233" y="298" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#334155">Dynamic Braking (Ia = -Eb / (Ra + Rb))</text>
+  <line x1="478" y1="294" x2="508" y2="294" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="516" y="298" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#334155">Plugging (Reversed V)</text>
+</svg>

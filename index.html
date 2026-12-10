@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual Labs — Dynamic Braking and Plugging of DC Shunt Motor</title>
+  <link rel="stylesheet" href="./css/vlabs-theme.css">
+</head>
+<body>
+  <!-- Top Virtual Labs Header -->
+  <header class="vl-header">
+    <div class="vl-header-left">
+      <button class="vl-hamburger" id="btnSidebarToggle" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="vl-logo" aria-label="Virtual Labs">
+        <img src="https://www.vlab.co.in/images/logo.jpg" alt="Virtual Labs Logo" width="195" height="95">
+      </div>
+    </div>
+
+    <div class="vl-header-right">
+      <div class="vl-stars" id="starRating" title="Rate this Virtual Lab">
+        <button data-star="1" aria-label="1 star">★</button>
+        <button data-star="2" aria-label="2 stars">★</button>
+        <button data-star="3" aria-label="3 stars">★</button>
+        <button data-star="4" aria-label="4 stars">★</button>
+        <button data-star="5" aria-label="5 stars">★</button>
+      </div>
+      <button class="vl-pill-btn" id="btnRateMe">Rate Me</button>
+      <button class="vl-pill-btn" id="btnReportBug">Report a Bug</button>
+    </div>
+  </header>
+
+  <!-- Signature Orange Bar -->
+  <div class="vl-orange-bar"></div>
+
+  <!-- Breadcrumb Bar -->
+  <nav class="vl-breadcrumb" aria-label="Breadcrumb">
+    <a href="#aim" data-nav="aim">Electrical Engineering</a>
+    <span class="crumb-sep">&rsaquo;</span>
+    <a href="#aim" data-nav="aim">Electrical Machines</a>
+    <span class="crumb-sep">&rsaquo;</span>
+    <a href="#aim" data-nav="aim">Experiments</a>
+  </nav>
+
+  <!-- Main Virtual Labs Layout -->
+  <div class="vl-layout" id="vlLayout">
+    <!-- Left Sidebar -->
+    <aside class="vl-sidebar" id="vlSidebar">
+      <ul class="vl-nav-list">
+        <li><button class="vl-nav-item active" data-section="aim">Aim</button></li>
+        <li><button class="vl-nav-item" data-section="theory">Theory</button></li>
+        <li><button class="vl-nav-item" data-section="pretest">Pretest</button></li>
+        <li><button class="vl-nav-item" data-section="procedure">Procedure</button></li>
+        <li><button class="vl-nav-item" data-section="simulation">Simulation</button></li>
+        <li><button class="vl-nav-item" data-section="posttest">Posttest</button></li>
+        <li><button class="vl-nav-item" data-section="references">References</button></li>
+        <li><button class="vl-nav-item" data-section="feedback">Feedback</button></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="vl-content">
+      <h1 class="vl-exp-title">Dynamic Braking and Plugging of DC Shunt Motor</h1>
+      <div id="sectionContent" class="vl-section-body"></div>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="vl-modal-backdrop" id="vlModal" hidden>
+    <div class="vl-modal">
+      <div class="vl-modal-head">
+        <h3 id="modalTitle">Feedback</h3>
+        <button class="vl-modal-close" id="btnCloseModal">&times;</button>
+      </div>
+      <div class="vl-modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="./js/vlabs-app.js"></script>
+</body>
+</html>
