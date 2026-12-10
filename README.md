@@ -113,11 +113,20 @@ Plugging:         Ia = (-V - Eb) / (Ra + Rb) = -(V + Eb) / (Ra + Rb)
 
 ## 10. Repository Structure
 
-├── index.html          # Main landing page / simulator entry
-├── README.md           # Project overview and lab guide
-├── css/                # Stylesheets for layout and circuit animations
-├── js/                 # Simulation physics engine and chart scripts
-└── experiment/         # Lab modules (aim, theory, procedure, quizzes, feedback)
+---
+
+├── index.html              # Main landing page
+├── README.md               # Project documentation
+├── css/
+│   └── styles.css          # Layout and circuit animations
+├── js/
+│   └── v.js                # Physics simulation engine
+└── experiment/
+    ├── Aim.html            # Experiment aim and objectives
+    ├── Theory.html         # Theoretical background
+    ├── procedure.html      # Step-by-step lab procedure
+    └── post-test.html      # Self-grading evaluation quiz
+---
 
 
 
