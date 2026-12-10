@@ -111,24 +111,16 @@ Plugging:         Ia = (-V - Eb) / (Ra + Rb) = -(V + Eb) / (Ra + Rb)
 | Plugging | $15.0$ | | | | Reverses direction unless disconnected |
 | Plugging | $25.0$ | | | | Reverses direction unless disconnected |
 
-_Add screenshots of the live oscilloscope curves (`Speed` vs `Current`) for each $R_b$ setting._
+## 10. Repository Structure
 
-## 9. Repository Structure
+├── index.html          # Main landing page / simulator entry
+├── README.md           # Project overview and lab guide
+├── css/                # Stylesheets for layout and circuit animations
+├── js/                 # Simulation physics engine and chart scripts
+└── experiment/         # Lab modules (aim, theory, procedure, quizzes, feedback)
 
-```
-.
-├── README.md           # Project documentation and lab guide
-├── index.html          # Main interactive simulator dashboard & SVG circuit
-├── v.js                # Physics simulation engine & canvas graph renderer
-├── styles.css          # Custom styling, digital font rules & wire animations
-├── Aim.html            # Experiment aim and objectives
-├── Theory.html         # Theoretical background, equations & comparison table
-├── pre-test.html       # Self-grading pre-experiment quiz
-├── procedure.html      # Step-by-step lab procedure (Part A & Part B)
-├── post-test.html      # Self-grading post-experiment evaluation quiz
-├── references.html     # Standard electrical machinery textbooks
-└── feedback.html       # Student/instructor feedback form (localStorage)
-```
+
+
 
 ## 10. Running Locally & Deployment Notes
 
