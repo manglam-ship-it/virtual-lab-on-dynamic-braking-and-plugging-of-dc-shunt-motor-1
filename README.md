@@ -10,7 +10,7 @@
 
 this is a virtual lab for dynamic braking and plugging in of dc shunt motor.
 
-<b>Name of Developer | <b> Krish Jaiswal
+<b>Name of Developer | <b> Manglam Dwivedi
 :--|:--|
 <b> Institute | <b>  Rajkiya Engineering College, Banda
 <b> Email id|     <b>  dwivedimanglam54@gmail.com
