@@ -8,12 +8,6 @@
 
 ### About the Experiment 
 
-# Virtual Lab on Dynamic Braking and Plugging of a DC Shunt Motor
-
-An interactive virtual laboratory to study and compare **Normal Motoring**, **Dynamic Braking (Rheostatic Braking)**, and **Plugging (Reverse Voltage Braking)** of a DC shunt motor.
-
-## About the Experiment
-
 This experiment demonstrates how a DC shunt motor slows down or stops under two common braking methods—**dynamic braking** and **plugging**—compared against **normal motoring** operation:
 
 - **Objective**: Observe and analyze how speed (RPM), back EMF ($E_b$), armature current ($I_a$), and electromagnetic torque ($T_e$) change when switching from motoring to dynamic braking or plugging, and see the role of external braking resistance ($R_b$).
