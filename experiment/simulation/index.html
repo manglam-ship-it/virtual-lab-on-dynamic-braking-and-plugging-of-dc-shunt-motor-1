@@ -401,87 +401,94 @@
     };
 
     // 3. INTERACTIVE CIRCUIT DIAGRAM RENDERER
-    const circuitCanvas = el('circuit-canvas');
+ const circuitCanvas = el('circuit-canvas');
     const cCtx = circuitCanvas.getContext('2d');
 
     function drawCircuitDiagram(rbVal) {
-      const w = circuitCanvas.width;
-      const h = circuitCanvas.height;
+      const w = circuitCanvas.width, h = circuitCanvas.height;
       cCtx.clearRect(0, 0, w, h);
-
-      cCtx.font = 'bold 13px "Segoe UI", sans-serif';
       cCtx.lineWidth = 2.2;
+      cCtx.font = 'bold 12px "Segoe UI", sans-serif';
 
-      cCtx.strokeStyle = '#dc2626';
-      cCtx.beginPath(); cCtx.moveTo(45, 35); cCtx.lineTo(590, 35); cCtx.stroke();
-      cCtx.fillStyle = '#dc2626';
-      cCtx.fillText('V+ (220V)', 16, 40);
+      const line = (pts, color = '#334155', width = 2.2) => {
+        cCtx.strokeStyle = color; cCtx.lineWidth = width; cCtx.beginPath();
+        cCtx.moveTo(pts[0][0], pts[0][1]);
+        pts.slice(1).forEach(p => cCtx.lineTo(p[0], p[1]));
+        cCtx.stroke();
+      };
+      const drawCoil = (x, y1, y2) => {
+        const turns = 4, step = (y2 - y1) / turns;
+        cCtx.strokeStyle = '#2563eb'; cCtx.lineWidth = 2.5; cCtx.beginPath();
+        cCtx.moveTo(x, y1);
+        for (let i = 0; i < turns; i++) {
+          const y = y1 + i * step;
+          cCtx.bezierCurveTo(x + 25, y + step * .2, x + 25, y + step * .8, x, y + step);
+        }
+        cCtx.stroke();
+      };
+      const drawResistor = (x, y1, y2, color = '#d97706') => {
+        cCtx.strokeStyle = color; cCtx.lineWidth = 2.5; cCtx.beginPath();
+        cCtx.moveTo(x, y1);
+        for (let i = 1; i < 8; i++)
+          cCtx.lineTo(x + (i % 2 ? 8 : -8), y1 + (y2 - y1) * i / 8);
+        cCtx.lineTo(x, y2); cCtx.stroke();
+      };
+      const drawMotor = (x, y, reversed = false) => {
+        cCtx.fillStyle = '#fff'; cCtx.strokeStyle = '#b45309'; cCtx.lineWidth = 2.5;
+        cCtx.beginPath(); cCtx.arc(x, y, 27, 0, Math.PI * 2); cCtx.fill(); cCtx.stroke();
+        cCtx.fillStyle = '#0f172a'; cCtx.font = 'bold 14px sans-serif'; cCtx.fillText('M', x - 5, y + 5);
+        cCtx.font = 'bold 13px sans-serif'; cCtx.fillStyle = '#dc2626';
+        cCtx.fillText(reversed ? '−' : '+', x + 33, y - 8);
+        cCtx.fillText(reversed ? '+' : '−', x + 33, y + 18);
+      };
 
-      cCtx.strokeStyle = '#1e293b';
-      cCtx.beginPath(); cCtx.moveTo(45, 195); cCtx.lineTo(590, 195); cCtx.stroke();
-      cCtx.fillStyle = '#1e293b';
-      cCtx.fillText('V- (0V)', 20, 200);
+      // DC supply rails
+      line([[55, 35], [590, 35]], '#dc2626');
+      line([[55, 195], [590, 195]], '#334155');
+      cCtx.fillStyle = '#dc2626'; cCtx.fillText('+V (220 V)', 8, 39);
+      cCtx.fillStyle = '#334155'; cCtx.fillText('0 V / −', 8, 199);
 
-      cCtx.strokeStyle = '#2563eb';
-      cCtx.beginPath();
-      cCtx.moveTo(150, 35); cCtx.lineTo(150, 82);
-      cCtx.moveTo(150, 148); cCtx.lineTo(150, 195);
-      cCtx.stroke();
+      // Shunt-field winding: a coil symbol in parallel with the supply.
+      line([[145, 35], [145, 68]], '#2563eb');
+      drawCoil(145, 68, 158);
+      line([[145, 158], [145, 195]], '#2563eb');
+      cCtx.fillStyle = '#2563eb'; cCtx.fillText('Shunt field F', 83, 218);
 
-      cCtx.strokeRect(130, 82, 40, 66);
-      cCtx.fillStyle = '#2563eb';
-      cCtx.fillText('Field (F)', 124, 119);
-
-      const armX = 340;
-      cCtx.strokeStyle = '#0f172a';
-      cCtx.beginPath();
-      cCtx.moveTo(armX, 35); cCtx.lineTo(armX, 62);
-      cCtx.moveTo(armX, 145); cCtx.lineTo(armX, 195);
-      cCtx.stroke();
-
-      cCtx.strokeStyle = mode === 'Normal Run' || mode === 'Plugging' ? '#16a34a' : '#94a3b8';
-      cCtx.beginPath();
-      cCtx.moveTo(armX, 62);
-      if (mode === 'Normal Run' || mode === 'Plugging') {
-        cCtx.lineTo(armX, 88);
+      if (mode === 'Normal Run') {
+        line([[355, 35], [355, 88]], '#16a34a');
+        drawMotor(355, 116, false);
+        line([[355, 143], [355, 195]], '#16a34a');
+        cCtx.fillStyle = '#16a34a'; cCtx.fillText('Main contactor closed', 270, 218);
+      } else if (mode === 'Plugging') {
+        // Reversing contactor swaps armature leads; field polarity is unchanged.
+        line([[355, 35], [355, 51]], '#dc2626');
+        drawResistor(355, 51, 88);
+        line([[355, 88], [355, 89]], '#dc2626');
+        drawMotor(355, 116, true);
+        line([[355, 143], [355, 195]], '#dc2626');
+        cCtx.fillStyle = '#b45309'; cCtx.fillText(`Series braking Rb = ${rbVal.toFixed(1)} Ω`, 390, 70);
+        cCtx.fillStyle = '#dc2626'; cCtx.fillText('Armature polarity reversed; field unchanged', 205, 218);
+      } else if (mode === 'Dynamic Braking') {
+        // Isolated, closed armature + braking-resistor loop (supply removed from armature).
+        cCtx.save(); cCtx.setLineDash([5, 4]); cCtx.strokeStyle = '#94a3b8';
+        cCtx.strokeRect(260, 48, 310, 125); cCtx.restore();
+        line([[310, 76], [355, 76], [355, 89]], '#d97706');
+        drawMotor(355, 116, false);
+        line([[355, 143], [355, 157], [310, 157], [310, 76]], '#d97706');
+        line([[382, 76], [485, 76]], '#d97706');
+        drawResistor(485, 76, 157);
+        line([[485, 157], [382, 157]], '#d97706');
+        cCtx.fillStyle = '#b45309'; cCtx.fillText(`Rb = ${rbVal.toFixed(1)} Ω`, 500, 120);
+        cCtx.fillStyle = '#d97706'; cCtx.fillText('Closed braking loop', 330, 188);
+        cCtx.fillStyle = '#64748b'; cCtx.fillText('Armature disconnected from supply', 280, 207);
       } else {
-        cCtx.lineTo(armX - 18, 68);
+        cCtx.fillStyle = '#64748b'; cCtx.fillText('Armature circuit open (coasting)', 290, 120);
       }
-      cCtx.stroke();
 
-      cCtx.fillStyle = '#ffffff';
-      cCtx.strokeStyle = '#d97706';
-      cCtx.beginPath();
-      cCtx.arc(armX, 116, 28, 0, Math.PI * 2);
-      cCtx.fill();
-      cCtx.stroke();
-
-      cCtx.fillStyle = '#0f172a';
-      cCtx.fillText('A', armX - 5, 121);
-
-      cCtx.fillStyle = mode === 'Plugging' ? '#dc2626' : '#0284c7';
-      cCtx.fillText(mode === 'Plugging' ? '−' : '+', armX + 34, 96);
-      cCtx.fillText(mode === 'Plugging' ? '+' : '−', armX + 34, 142);
-
-      const rbX = 510;
-      cCtx.strokeStyle = mode === 'Dynamic Braking' || mode === 'Plugging' ? '#d97706' : '#94a3b8';
-      cCtx.beginPath();
-      cCtx.moveTo(armX, 88); cCtx.lineTo(rbX, 88);
-      cCtx.moveTo(rbX, 88); cCtx.lineTo(rbX, 102);
-      cCtx.moveTo(rbX, 152); cCtx.lineTo(rbX, 172);
-      cCtx.lineTo(armX, 172);
-      cCtx.stroke();
-
-      cCtx.strokeRect(rbX - 18, 102, 36, 50);
-      cCtx.fillStyle = '#b45309';
-      cCtx.fillText(`Rb (${rbVal.toFixed(1)}Ω)`, rbX + 24, 131);
-
-      cCtx.fillStyle = '#334155';
-      cCtx.font = '12px "Segoe UI", sans-serif';
-      cCtx.fillText(`Armature Current Ia = ${ia.toFixed(1)} A`, 265, 220);
+      cCtx.fillStyle = '#334155'; cCtx.font = '11px "Segoe UI", sans-serif';
+      cCtx.fillText(`Armature current Ia = ${ia.toFixed(1)} A`, 465, 229);
     }
-
-    // 4. LIVE GRAPH
+ // 4. LIVE GRAPH
     const chart = el('live-chart');
     const gCtx = chart.getContext('2d');
 
@@ -645,8 +652,9 @@
       camera.updateProjectionMatrix();
       renderer.setSize(container.clientWidth, container.clientHeight);
     });
+     requestAnimationFrame(animate);
+ 
 
-    requestAnimationFrame(animate);
   </script>
 </body>
 </html>
