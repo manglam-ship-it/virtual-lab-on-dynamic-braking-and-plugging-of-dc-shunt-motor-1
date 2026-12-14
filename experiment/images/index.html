@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulation - Dynamic Braking and Plugging Virtual Lab</title>
+  <style>
+    * { box-sizing: border-box; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f1f5f9; color: #0f172a; padding-bottom: 36px; }
+
+    .vl-top-banner {
+      background: #0f172a; color: #f8fafc; padding: 12px 24px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .vl-logo { font-size: 20px; font-weight: 800; color: #38bdf8; margin-right: 10px; }
+    .vl-sub { font-size: 12px; color: #94a3b8; }
+    .vl-nav { display: flex; gap: 14px; flex-wrap: wrap; }
+    .vl-nav a { color: #cbd5e1; text-decoration: none; font-size: 13px; padding: 5px 8px; border-radius: 4px; }
+    .vl-nav a.active, .vl-nav a:hover { background: #1e293b; color: #38bdf8; font-weight: 600; }
+
+    .vl-breadcrumb {
+      background: #e2e8f0; padding: 8px 24px; font-size: 12.5px;
+      color: #334155; border-bottom: 1px solid #cbd5e1;
+    }
+
+    .vl-container { max-width: 1440px; margin: 18px auto 0; padding: 0 20px; }
+
+    .sim-header {
+      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px 20px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 18px;
+    }
+    .sim-header h1 { margin: 0 0 8px; font-size: 20px; color: #0f172a; }
+    .formula-pills { display: flex; gap: 12px; flex-wrap: wrap; }
+    .pill {
+      background: #f8fafc; border: 1px solid #cbd5e1; padding: 5px 10px;
+      border-radius: 6px; font-size: 13px; color: #1e293b;
+    }
+    .status-badges { display: flex; gap: 12px; }
+    .badge-box { background: #f8fafc; border: 1px solid #cbd5e1; padding: 8px 14px; border-radius: 8px; font-size: 13.5px; }
+
+    .status-stopped { color: #64748b; }
+    .status-run { color: #0284c7; }
+    .status-dyn { color: #d97706; }
+    .status-plug { color: #dc2626; }
+
+    .workspace-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; }
+    .left-col, .right-col { display: flex; flex-direction: column; gap: 16px; }
+
+    .card {
+      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px;
+      padding: 16px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+    .card-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .card h2 { margin: 0; font-size: 16px; color: #1e293b; }
+    .hint { font-size: 12px; color: #64748b; }
+
+    #three-container { width: 100%; height: 410px; background: #0b1120; border-radius: 8px; overflow: hidden; }
+    .legend-strip {
+      display: flex; justify-content: space-around; flex-wrap: wrap; gap: 10px;
+      margin-top: 10px; font-size: 12px; color: #475569;
+    }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+    .dot.blue { background: #2563eb; }
+    .dot.amber { background: #d97706; }
+    .dot.red { background: #ef4444; }
+
+    #circuit-canvas {
+      width: 100%; height: 230px; background: #f8fafc;
+      border: 1px solid #e2e8f0; border-radius: 8px; display: block;
+    }
+
+    .slider-group { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+    .slider-group label { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
+    .slider-group input[type="range"] { width: 100%; accent-color: #0284c7; }
+    .slider-group small { display: block; margin-top: 4px; font-size: 12px; color: #64748b; }
+
+    .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn {
+      padding: 10px 12px; border: none; border-radius: 6px; font-size: 13px;
+      font-weight: 600; cursor: pointer; color: #ffffff; transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-run { background: #0284c7; }
+    .btn-dyn { background: #d97706; }
+    .btn-plug { background: #dc2626; }
+    .btn-stop { background: #475569; }
+    .btn-outline { padding: 5px 10px; font-size: 12px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 5px; cursor: pointer; }
+
+    .relay-toggle { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: #334155; }
+
+    .telemetry-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .t-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; }
+    .t-label { display: block; font-size: 12px; color: #64748b; }
+    .t-val { display: block; font-size: 22px; font-weight: 700; color: #0f172a; margin: 2px 0; }
+    .t-unit { font-size: 12px; color: #475569; }
+
+    #live-chart { width: 100%; height: 190px; background: #0f172a; border-radius: 8px; display: block; }
+    .graph-caption { margin-top: 6px; font-size: 12px; color: #64748b; text-align: center; }
+
+    .obs-section { margin-top: 18px; }
+    .sub-text { margin: 4px 0 0; font-size: 13px; color: #64748b; }
+    .obs-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .count-pill { background: #f1f5f9; border: 1px solid #cbd5e1; padding: 7px 12px; border-radius: 6px; font-size: 13px; }
+    .table-wrapper { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: center; }
+    th, td { border: 1px solid #cbd5e1; padding: 9px 10px; }
+    th { background: #f8fafc; font-weight: 600; }
+
+    @media (max-width: 1024px) { .workspace-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <main id="simulation" class="vl-container">
+    <div class="sim-header">
+      <div>
+        <h1>Dynamic Braking and Plugging of DC Shunt Motor — Simulator</h1>
+        <div class="formula-pills">
+          <span class="pill"><strong>Dynamic Braking:</strong> I<sub>a</sub> = -E<sub>b</sub> / (R<sub>a</sub> + R<sub>b</sub>)</span>
+          <span class="pill"><strong>Plugging:</strong> I<sub>a</sub> = -(V + E<sub>b</sub>) / (R<sub>a</sub> + R<sub>b</sub>)</span>
+        </div>
+      </div>
+      <div class="status-badges">
+        <div class="badge-box">Status: <strong id="sim-status" class="status-stopped">Stopped</strong></div>
+        <div class="badge-box">Readings Logged: <strong id="header-readings">0</strong></div>
+      </div>
+    </div>
+
+    <div class="workspace-grid">
+      <div class="left-col">
+        <section class="card">
+          <div class="card-header">
+            <h2>3D DC Shunt Motor & Braking Resistor Assembly</h2>
+            <span class="hint">Left-drag: Orbit • Scroll: Zoom • Right-drag: Pan</span>
+          </div>
+          <div id="three-container"></div>
+          <div class="legend-strip">
+            <span><i class="dot blue"></i> Shunt Field Poles (N/S)</span>
+            <span><i class="dot amber"></i> Rotating Armature & Commutator</span>
+            <span><i class="dot red"></i> External Resistor R<sub>b</sub> (Thermal Glow)</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>Circuit Diagram (Live Contactor & Polarity State)</h2>
+            <span id="circuit-mode-label" class="hint">All Armature Contactors Open</span>
+          </div>
+          <canvas id="circuit-canvas" width="640" height="230"></canvas>
+        </section>
+      </div>
+
+      <div class="right-col">
+        <section class="card">
+          <h2>Control Panel</h2>
+          <div class="slider-group">
+            <label for="rb-slider">
+              <span>External Braking Resistance (R<sub>b</sub>)</span>
+              <strong id="rb-display">10.0 Ω</strong>
+            </label>
+            <input id="rb-slider" type="range" min="1.0" max="25.0" step="0.5" value="10.0" />
+            <small>Adjusts resistance used during Braking & Plugging to limit current.</small>
+          </div>
+
+          <div class="btn-grid">
+            <button id="btn-motor" class="btn btn-run">Start Motor (Normal Run)</button>
+            <button id="btn-dyn" class="btn btn-dyn">Apply Dynamic Braking</button>
+            <button id="btn-plug" class="btn btn-plug">Apply Plugging</button>
+            <button id="btn-coast" class="btn btn-stop">Disconnect (Coast)</button>
+          </div>
+
+          <label class="relay-toggle">
+            <input id="zero-cut" type="checkbox" checked />
+            <span>Zero-Speed Relay (auto-open plugging contactor at 0 RPM)</span>
+          </label>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>Real-Time Telemetry & Time Counter</h2>
+            <button id="btn-reset-timers" class="btn-outline">Reset Timers</button>
+          </div>
+          <div class="telemetry-grid">
+            <div class="t-card">
+              <span class="t-label">Motor Speed</span>
+              <span class="t-val" id="val-rpm">0</span>
+              <span class="t-unit">RPM</span>
+            </div>
+            <div class="t-card">
+              <span class="t-label">Armature Current</span>
+              <span class="t-val" id="val-ia">0.0</span>
+              <span class="t-unit">Amperes (I<sub>a</sub>)</span>
+            </div>
+            <div class="t-card">
+              <span class="t-label">Total Elapsed</span>
+              <span class="t-val" id="val-elapsed">0.00</span>
+              <span class="t-unit">Seconds (s)</span>
+            </div>
+            <div class="t-card">
+              <span class="t-label">Mode / Stop Timer</span>
+              <span class="t-val" id="val-mode-time">0.00</span>
+              <span class="t-unit">Seconds (s)</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>Live Graph</h2>
+            <span class="hint">Speed (RPM) • Current (A)</span>
+          </div>
+          <canvas id="live-chart" width="520" height="190"></canvas>
+          <div class="graph-caption">X-Axis: Time (last 5 seconds) • Auto-scaling Y-Axis</div>
+        </section>
+      </div>
+    </div>
+
+    <section class="card obs-section">
+      <div class="card-header">
+        <div>
+          <h2>Observation Table & Reading Counter</h2>
+          <p class="sub-text">Record instantaneous speed, current, and time readings to compare braking performance.</p>
+        </div>
+        <div class="obs-controls">
+          <span class="count-pill">Total Readings: <strong id="table-count">0</strong></span>
+          <button id="btn-record" class="btn btn-run">+ Record Reading</button>
+          <button id="btn-clear" class="btn btn-stop">Clear Table</button>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Reading #</th>
+              <th>Operating Mode</th>
+              <th>Braking Resistance (R<sub>b</sub>)</th>
+              <th>Elapsed Time (s)</th>
+              <th>Mode / Braking Time (s)</th>
+              <th>Speed (RPM)</th>
+              <th>Armature Current (I<sub>a</sub>)</th>
+            </tr>
+          </thead>
+          <tbody id="obs-body">
+            <tr id="empty-row">
+              <td colspan="7">No readings recorded yet. Start the motor and click <strong>"+ Record Reading"</strong> to log data.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import * as THREE from 'https://esm.sh/three@0.160.0';
+    import { OrbitControls } from 'https://esm.sh/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+
+    // 1. THREE.JS 3D DC SHUNT MOTOR & BRAKING RESISTOR SCENE
+    const container = document.getElementById('three-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b1120);
+
+    const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+    camera.position.set(5.4, 3.6, 6.2);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.72));
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.25);
+    dirLight.position.set(6, 10, 8);
+    scene.add(dirLight);
+
+    const grid = new THREE.GridHelper(12, 24, 0x1e293b, 0x1e293b);
+    grid.position.y = -1.45;
+    scene.add(grid);
+
+    const bench = new THREE.Mesh(
+      new THREE.BoxGeometry(9.6, 0.25, 4.6),
+      new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.75 })
+    );
+    bench.position.y = -1.3;
+    scene.add(bench);
+
+    // Translucent Stator Yoke
+    const stator = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.4, 1.4, 2.3, 32, 1, true),
+      new THREE.MeshStandardMaterial({
+        color: 0x38bdf8, metalness: 0.3, roughness: 0.4,
+        side: THREE.DoubleSide, transparent: true, opacity: 0.26
+      })
+    );
+    stator.rotation.z = Math.PI / 2;
+    scene.add(stator);
+
+    // Shunt Field Poles (North & South)
+    const poleMat = new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.45 });
+    const northPole = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.35, 0.75), poleMat);
+    northPole.position.set(0, 1.05, 0);
+    const southPole = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.35, 0.75), poleMat);
+    southPole.position.set(0, -1.05, 0);
+    scene.add(northPole, southPole);
+
+    // Rotating Rotor Assembly
+    const rotor = new THREE.Group();
+    const shaft = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.14, 0.14, 4.5, 20),
+      new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.85, roughness: 0.2 })
+    );
+    shaft.rotation.z = Math.PI / 2;
+
+    const armature = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.84, 0.84, 1.9, 28),
+      new THREE.MeshStandardMaterial({ color: 0xb45309, metalness: 0.55, roughness: 0.35 })
+    );
+    armature.rotation.z = Math.PI / 2;
+
+    const rotationMarker = new THREE.Mesh(
+      new THREE.BoxGeometry(1.94, 0.14, 0.14),
+      new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0x713f12 })
+    );
+    rotationMarker.position.set(0, 0.85, 0);
+
+    const commutator = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.42, 0.42, 0.45, 24),
+      new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.7, roughness: 0.3 })
+    );
+    commutator.rotation.z = Math.PI / 2;
+    commutator.position.x = -1.25;
+
+    const flywheel = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.12, 1.12, 0.28, 36),
+      new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.65, roughness: 0.35 })
+    );
+    flywheel.rotation.z = Math.PI / 2;
+    flywheel.position.x = 1.75;
+
+    rotor.add(shaft, armature, rotationMarker, commutator, flywheel);
+    scene.add(rotor);
+
+    // External Braking Resistor Bank
+    const resistorMat = new THREE.MeshStandardMaterial({ color: 0x475569, emissive: 0x000000, roughness: 0.55 });
+    const resistorBank = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.75, 0.9), resistorMat);
+    resistorBank.position.set(-2.5, -0.8, 1.45);
+    scene.add(resistorBank);
+
+    // 2. ELECTROMECHANICAL MODEL & STATE
+    const V_SUPPLY = 220;
+    const RA = 1.0;
+    const K_PHI = 1.35;
+    const J = 0.42;
+    const B_FRIC = 0.018;
+    const T_LOAD = 4.5;
+
+    let mode = 'Stopped';
+    let omega = 0;
+    let ia = 0;
+    let totalElapsed = 0;
+    let modeTimer = 0;
+    let readingCounter = 0;
+    const history = [];
+
+    const el = (id) => document.getElementById(id);
+
+    function setMode(newMode) {
+      mode = newMode;
+      modeTimer = 0;
+      const statusEl = el('sim-status');
+      statusEl.textContent = newMode;
+      statusEl.className =
+        newMode === 'Normal Run' ? 'status-run' :
+        newMode === 'Dynamic Braking' ? 'status-dyn' :
+        newMode === 'Plugging' ? 'status-plug' : 'status-stopped';
+
+      const labels = {
+        'Stopped': 'All Armature Contactors Open (Coasting)',
+        'Normal Run': 'Main Contactor Closed: Supply V+ → Armature → V-',
+        'Dynamic Braking': 'Supply Disconnected • Braking Contactor Closed Across Rb',
+        'Plugging': 'Armature Polarity Reversed Across Supply via Series Rb'
+      };
+      el('circuit-mode-label').textContent = labels[newMode];
+    }
+
+    el('btn-motor').onclick = () => setMode('Normal Run');
+    el('btn-dyn').onclick = () => setMode('Dynamic Braking');
+    el('btn-plug').onclick = () => setMode('Plugging');
+    el('btn-coast').onclick = () => setMode('Stopped');
+
+    el('rb-slider').oninput = (e) => {
+      el('rb-display').textContent = `${parseFloat(e.target.value).toFixed(1)} Ω`;
+    };
+
+    el('btn-reset-timers').onclick = () => {
+      totalElapsed = 0;
+      modeTimer = 0;
+    };
+
+    // 3. INTERACTIVE CIRCUIT DIAGRAM RENDERER
+    const circuitCanvas = el('circuit-canvas');
+    const cCtx = circuitCanvas.getContext('2d');
+
+    function drawCircuitDiagram(rbVal) {
+      const w = circuitCanvas.width;
+      const h = circuitCanvas.height;
+      cCtx.clearRect(0, 0, w, h);
+
+      cCtx.font = 'bold 13px "Segoe UI", sans-serif';
+      cCtx.lineWidth = 2.2;
+
+      cCtx.strokeStyle = '#dc2626';
+      cCtx.beginPath(); cCtx.moveTo(45, 35); cCtx.lineTo(590, 35); cCtx.stroke();
+      cCtx.fillStyle = '#dc2626';
+      cCtx.fillText('V+ (220V)', 16, 40);
+
+      cCtx.strokeStyle = '#1e293b';
+      cCtx.beginPath(); cCtx.moveTo(45, 195); cCtx.lineTo(590, 195); cCtx.stroke();
+      cCtx.fillStyle = '#1e293b';
+      cCtx.fillText('V- (0V)', 20, 200);
+
+      cCtx.strokeStyle = '#2563eb';
+      cCtx.beginPath();
+      cCtx.moveTo(150, 35); cCtx.lineTo(150, 82);
+      cCtx.moveTo(150, 148); cCtx.lineTo(150, 195);
+      cCtx.stroke();
+
+      cCtx.strokeRect(130, 82, 40, 66);
+      cCtx.fillStyle = '#2563eb';
+      cCtx.fillText('Field (F)', 124, 119);
+
+      const armX = 340;
+      cCtx.strokeStyle = '#0f172a';
+      cCtx.beginPath();
+      cCtx.moveTo(armX, 35); cCtx.lineTo(armX, 62);
+      cCtx.moveTo(armX, 145); cCtx.lineTo(armX, 195);
+      cCtx.stroke();
+
+      cCtx.strokeStyle = mode === 'Normal Run' || mode === 'Plugging' ? '#16a34a' : '#94a3b8';
+      cCtx.beginPath();
+      cCtx.moveTo(armX, 62);
+      if (mode === 'Normal Run' || mode === 'Plugging') {
+        cCtx.lineTo(armX, 88);
+      } else {
+        cCtx.lineTo(armX - 18, 68);
+      }
+      cCtx.stroke();
+
+      cCtx.fillStyle = '#ffffff';
+      cCtx.strokeStyle = '#d97706';
+      cCtx.beginPath();
+      cCtx.arc(armX, 116, 28, 0, Math.PI * 2);
+      cCtx.fill();
+      cCtx.stroke();
+
+      cCtx.fillStyle = '#0f172a';
+      cCtx.fillText('A', armX - 5, 121);
+
+      cCtx.fillStyle = mode === 'Plugging' ? '#dc2626' : '#0284c7';
+      cCtx.fillText(mode === 'Plugging' ? '−' : '+', armX + 34, 96);
+      cCtx.fillText(mode === 'Plugging' ? '+' : '−', armX + 34, 142);
+
+      const rbX = 510;
+      cCtx.strokeStyle = mode === 'Dynamic Braking' || mode === 'Plugging' ? '#d97706' : '#94a3b8';
+      cCtx.beginPath();
+      cCtx.moveTo(armX, 88); cCtx.lineTo(rbX, 88);
+      cCtx.moveTo(rbX, 88); cCtx.lineTo(rbX, 102);
+      cCtx.moveTo(rbX, 152); cCtx.lineTo(rbX, 172);
+      cCtx.lineTo(armX, 172);
+      cCtx.stroke();
+
+      cCtx.strokeRect(rbX - 18, 102, 36, 50);
+      cCtx.fillStyle = '#b45309';
+      cCtx.fillText(`Rb (${rbVal.toFixed(1)}Ω)`, rbX + 24, 131);
+
+      cCtx.fillStyle = '#334155';
+      cCtx.font = '12px "Segoe UI", sans-serif';
+      cCtx.fillText(`Armature Current Ia = ${ia.toFixed(1)} A`, 265, 220);
+    }
+
+    // 4. LIVE GRAPH
+    const chart = el('live-chart');
+    const gCtx = chart.getContext('2d');
+
+    function drawGraph() {
+      const w = chart.width;
+      const h = chart.height;
+      gCtx.clearRect(0, 0, w, h);
+
+      gCtx.strokeStyle = '#1e293b';
+      gCtx.lineWidth = 1;
+      for (let i = 1; i < 4; i++) {
+        gCtx.beginPath();
+        gCtx.moveTo(0, (h / 4) * i);
+        gCtx.lineTo(w, (h / 4) * i);
+        gCtx.stroke();
+      }
+
+      gCtx.strokeStyle = '#334155';
+      gCtx.beginPath();
+      gCtx.moveTo(0, h * 0.5);
+      gCtx.lineTo(w, h * 0.5);
+      gCtx.stroke();
+
+      if (history.length < 2) return;
+
+      const tMin = history[0].t;
+      const tSpan = Math.max(5, history[history.length - 1].t - tMin);
+      const maxRpm = Math.max(100, ...history.map((p) => Math.abs(p.rpm)));
+      const maxIa = Math.max(10, ...history.map((p) => Math.abs(p.ia)));
+
+      gCtx.strokeStyle = '#38bdf8';
+      gCtx.lineWidth = 2;
+      gCtx.beginPath();
+      history.forEach((pt, i) => {
+        const x = ((pt.t - tMin) / tSpan) * w;
+        const y = h * 0.5 - (pt.rpm / maxRpm) * (h * 0.42);
+        i === 0 ? gCtx.moveTo(x, y) : gCtx.lineTo(x, y);
+      });
+      gCtx.stroke();
+
+      gCtx.strokeStyle = '#fbbf24';
+      gCtx.lineWidth = 2;
+      gCtx.beginPath();
+      history.forEach((pt, i) => {
+        const x = ((pt.t - tMin) / tSpan) * w;
+        const y = h * 0.5 - (pt.ia / maxIa) * (h * 0.42);
+        i === 0 ? gCtx.moveTo(x, y) : gCtx.lineTo(x, y);
+      });
+      gCtx.stroke();
+
+      gCtx.font = '11px "Segoe UI", sans-serif';
+      gCtx.fillStyle = '#38bdf8';
+      gCtx.fillText(`— Speed (max ±${maxRpm.toFixed(0)} RPM)`, 10, 16);
+      gCtx.fillStyle = '#fbbf24';
+      gCtx.fillText(`— Ia (max ±${maxIa.toFixed(1)} A)`, 190, 16);
+    }
+
+    // 5. OBSERVATION TABLE LOGGING
+    el('btn-record').onclick = () => {
+      const emptyRow = el('empty-row');
+      if (emptyRow) emptyRow.remove();
+
+      readingCounter += 1;
+      const rb = parseFloat(el('rb-slider').value).toFixed(1);
+      const rpm = ((omega * 60) / (2 * Math.PI)).toFixed(0);
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${readingCounter}</td>
+        <td>${mode}</td>
+        <td>${rb} Ω</td>
+        <td>${totalElapsed.toFixed(2)}</td>
+        <td>${modeTimer.toFixed(2)}</td>
+        <td>${rpm}</td>
+        <td>${ia.toFixed(2)}</td>
+      `;
+      el('obs-body').appendChild(tr);
+      el('table-count').textContent = readingCounter;
+      el('header-readings').textContent = readingCounter;
+    };
+
+    el('btn-clear').onclick = () => {
+      readingCounter = 0;
+      el('table-count').textContent = '0';
+      el('header-readings').textContent = '0';
+      el('obs-body').innerHTML = `
+        <tr id="empty-row">
+          <td colspan="7">No readings recorded yet. Start the motor and click <strong>"+ Record Reading"</strong> to log data.</td>
+        </tr>
+      `;
+    };
+
+    // 6. MAIN SIMULATION LOOP
+    let lastTime = performance.now();
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min((now - lastTime) / 1000, 0.03);
+      lastTime = now;
+
+      const rb = parseFloat(el('rb-slider').value);
+      const autoCut = el('zero-cut').checked;
+      const eb = K_PHI * omega;
+      let powerRb = 0;
+
+      if (mode === 'Normal Run') {
+        ia = (V_SUPPLY - eb) / RA;
+      } else if (mode === 'Dynamic Braking') {
+        ia = -eb / (RA + rb);
+        powerRb = ia * ia * rb;
+      } else if (mode === 'Plugging') {
+        if (autoCut && omega <= 0.15) {
+          ia = 0;
+          omega = 0;
+          setMode('Stopped');
+        } else {
+          ia = -(V_SUPPLY + eb) / (RA + rb);
+          powerRb = ia * ia * rb;
+        }
+      } else {
+        ia = 0;
+      }
+
+      const te = K_PHI * ia;
+      const loadTorque = Math.abs(omega) > 0.05 ? Math.sign(omega) * T_LOAD : 0;
+      const netTorque = te - loadTorque - B_FRIC * omega;
+      omega += (netTorque / J) * dt;
+
+      if (mode !== 'Normal Run' && Math.abs(omega) < 0.05 && Math.abs(te) < T_LOAD) {
+        omega = 0;
+      }
+
+      if (mode !== 'Stopped' || Math.abs(omega) > 0.05) {
+        totalElapsed += dt;
+        modeTimer += dt;
+      }
+
+      rotor.rotation.x += omega * dt;
+      const heatGlow = Math.min(powerRb / 5000, 1);
+      resistorMat.emissive.setRGB(heatGlow, heatGlow * 0.3, 0);
+
+      const rpm = (omega * 60) / (2 * Math.PI);
+      el('val-rpm').textContent = rpm.toFixed(0);
+      el('val-ia').textContent = ia.toFixed(1);
+      el('val-elapsed').textContent = totalElapsed.toFixed(2);
+      el('val-mode-time').textContent = modeTimer.toFixed(2);
+
+      history.push({ t: totalElapsed, rpm, ia });
+      while (history.length > 0 && totalElapsed - history[0].t > 5) {
+        history.shift();
+      }
+      drawCircuitDiagram(rb);
+      drawGraph();
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    window.addEventListener('resize', () => {
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    });
+
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>
